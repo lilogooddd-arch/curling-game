@@ -1,0 +1,13 @@
+/* Rink page frame: dark arena around the sheet, canvas scales to the window. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: #0a1e30; color: #cfe6f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; align-items: center; justify-content: center;
+}
+#rink { width: min(1280px, 100vw); padding: 0; }
+#game {
+  width: 100%; height: auto; display: block; border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55); cursor: crosshair; background: #16324a;
+}
+#help { text-align: center; font-size: 14px; color: #8fb8d4; margin: 10px 0 2px; }
