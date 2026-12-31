@@ -20,7 +20,7 @@ export function stepStones(stones, dt, sweeping, running) {
       s.moving = true;
       const swept = sweeping && s === running;
       // Curl: a rotating stone bends sideways, most as it slows down.
-      const bend = CURL * s.spin * clamp(1.15 - sp / 420, 0.25, 1) * (swept ? SWEEP_CURL : 1);
+      const bend = CURL * s.spin * clamp(1.15 - sp / 640, 0.25, 1) * (swept ? SWEEP_CURL : 1);
       const px = -s.vy / sp, py = s.vx / sp;
       s.vx += px * bend * h; s.vy += py * bend * h;
       const dec = FRICTION * (swept ? SWEEP_FRICTION : 1) * h;
@@ -45,14 +45,14 @@ export function stepStones(stones, dt, sweeping, running) {
         const e = 0.92, imp = -(1 + e) * rvn / 2;
         a.vx -= imp * nx; a.vy -= imp * ny; b.vx += imp * nx; b.vy += imp * ny;
         a.spin *= 0.55; b.spin = clamp(b.spin + (a.spin - b.spin) * 0.3, -1, 1);
-        hits.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, power: Math.min(1, -rvn / 260) });
+        hits.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, power: Math.min(1, -rvn / 430) });
       }
     }
   }
   return hits;
 }
 
-export function allStopped(stones) { return stones.every(s => s.out || speed(s) < 0.5); }
+export function allStopped(stones) { return stones.every(s => s.out || speed(s) < 2.5); }
 
 // A delivered stone that never crosses the far hog line (and touches nothing) is removed.
 export function hogViolation(stone, touched) {
@@ -67,7 +67,7 @@ export function predictRest(x, y, vx, vy, spin) {
   while (guard++ < 1400) {
     const sp = Math.hypot(vx, vy);
     if (sp < 2) break;
-    const bend = CURL * spin * clamp(1.15 - sp / 420, 0.25, 1);
+    const bend = CURL * spin * clamp(1.15 - sp / 640, 0.25, 1);
     vx += (-vy / sp) * bend * dt; vy += (vx / sp) * bend * dt;
     const ns = Math.max(0, sp - FRICTION * dt);
     vx *= ns / sp; vy *= ns / sp;

@@ -29,13 +29,13 @@ export function planShot(state, difficulty) {
   const mine = ranked.filter(r => r.stone.team === me);
   const theirs = ranked.filter(r => r.stone.team !== me);
   const stonesLeft = state.order.length - state.shotIndex;
-  const err = [0.055, 0.032, 0.016][difficulty]; // club, pro, champion
+  const err = [0.08, 0.042, 0.02][difficulty]; // club, pro, champion
   let call = 'Draw', tx = TEE.x, ty = TEE.y + (Math.random() < 0.5 ? -26 : 26), weight = 1;
 
   if (theirs.length && (!mine.length || theirs[0].d < mine[0].d)) {
     // Opponent sits shot: take it out if we have stones to spare, else freeze onto it.
     const target = theirs[0].stone;
-    if (stonesLeft > 2 || mine.length === 0) { call = 'Takeout'; tx = target.x; ty = target.y; weight = 1.55; }
+    if (stonesLeft > 2 || mine.length === 0) { call = 'Takeout'; tx = target.x; ty = target.y; weight = 1.5; }
     else { call = 'Freeze'; tx = target.x - 34; ty = target.y; }
   } else if (mine.length && stonesLeft > 4 && Math.random() < 0.55) {
     call = 'Guard'; tx = TEE.x - HOUSE_R[0] - 88; ty = TEE.y + (mine[0].stone.y - TEE.y) * 0.7;

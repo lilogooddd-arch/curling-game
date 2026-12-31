@@ -57,3 +57,41 @@ export function chime(good) {
     o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + 0.55);
   });
 }
+
+// Short UI click for menu buttons.
+export function click() {
+  if (!audioCtx || muted) return;
+  const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(880, t);
+  o.frequency.exponentialRampToValueAtTime(660, t + 0.06);
+  g.gain.setValueAtTime(0.08, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+  o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + 0.1);
+}
+
+// Delivery whoosh as the stone leaves the hack.
+export function whoosh() {
+  if (!audioCtx || muted) return;
+  const t = audioCtx.currentTime, src = audioCtx.createBufferSource(); src.buffer = noiseBuffer(0.5);
+  const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1;
+  f.frequency.setValueAtTime(500, t);
+  f.frequency.exponentialRampToValueAtTime(1800, t + 0.28);
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.1, t + 0.12);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+  src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
+}
+
+// Crowd swell when a team scores (bigger for the human's team).
+export function cheer(big) {
+  if (!audioCtx || muted) return;
+  const t = audioCtx.currentTime, src = audioCtx.createBufferSource(); src.buffer = noiseBuffer(1.6);
+  const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 0.45;
+  const g = audioCtx.createGain();
+  const peak = big ? 0.16 : 0.07;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + 0.35);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 1.55);
+  src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
+}

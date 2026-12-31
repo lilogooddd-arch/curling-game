@@ -9,6 +9,12 @@ A complete match against an AI skip (club / pro / champion) or a friend on the
 same sheet — real curl from handle rotation, elastic takeouts, guards, freezes,
 hog-line rule, hammer rotation, blank ends and an extra end when tied.
 
+New in this revision: a fully clickable/tappable menu with a 2-end quick match,
+a three-step first-throw tutorial, a weight bar with named guard/draw/takeout
+zones and a ghost stone showing where the shot rests, sweepers who run with
+every stone, shot feedback (SHOT STONE! / TAKEOUT! / HOGGED!) with confetti and
+crowd sound, and a faster sheet so a draw takes about five seconds.
+
 ## Play
 
 Open `game/index.html` in a desktop browser, or serve the folder:
@@ -17,7 +23,8 @@ Open `game/index.html` in a desktop browser, or serve the folder:
 npx serve game
 ```
 
-- Mouse aims the broom; hold mouse / SPACE to charge weight, release to deliver
+- Click a menu row to start (quick match = 2 ends); mouse aims the broom
+- Hold mouse / SPACE to charge weight (about 40% is draw weight), release to deliver
 - A / D set the turn (in-turn / out-turn curl), Q / E nudge the line
 - Hold the mouse while your stone runs to sweep: farther and straighter,
   with a polished brush trail behind the brushes
